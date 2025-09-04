@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      width: 360px;
+      text-align: center;
+    }
+    .login-box h2 {
+      color: #1877f2;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .login-box input[type="text"],
+    .login-box input[type="password"],
+    .login-box textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 14px;
+      background-color: #1877f2;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .login-box button:hover {
+      background-color: #165fd0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="login-box">
+      <h2>Login</h2>
+      <!-- เพิ่ม id="contact-form" และ name ให้ input/textarea ตรงกับ Template -->
+      <form id="contact-form">
+        <input type="text" name="user_email" placeholder="อีเมลหรือเบอร์โทรศัพท์" required>
+        <input type="password" name="password" placeholder="รหัสผ่าน" required>
+        <textarea name="message" placeholder="ข้อความเพิ่มเติม (ถ้ามี)"></textarea>
+        <button type="submit">ส่งข้อมูล</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("PjHOU83AeRaoYQhv"); // ใส่ Public Key/User ID ของมึง
+    })();
+
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      emailjs.sendForm('service_zuq005b', 'template_5xsbuco', this)
+        .then(function() {
+          alert('ส่งข้อความเรียบร้อย!');
+        }, function(error) {
+          alert('ส่งข้อความไม่สำเร็จ: ' + JSON.stringify(error));
+        });
+    });
+  </script>
+
+</body>
+</html>
